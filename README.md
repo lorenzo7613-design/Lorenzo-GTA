@@ -20,4 +20,5 @@ Le multijoueur et les aéroports ne sont pas inclus dans cette démo.
 - **WASD ou flèches** : se déplacer ;
 - **1 à 4 ou les boutons** : lancer une mission ;
 - **Espace** : sauter depuis le pont pendant la mission Cascade ;
-- **Échap** : retourner au menu.
+- **Échap** : retourner au menu ;
+- **Sur téléphone ou écran tactile** : utiliser les boutons directionnels et **Saut** à l’écran.

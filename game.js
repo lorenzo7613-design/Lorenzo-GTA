@@ -348,6 +348,19 @@ document.querySelectorAll('[data-character]').forEach((button) => {
 missionButtons.forEach((button) => {
   button.addEventListener('click', () => startMission(button.dataset.mission));
 });
+document.querySelectorAll('[data-touch-key]').forEach((button) => {
+  const release = () => {
+    state.keys[button.dataset.touchKey] = false;
+  };
+  button.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    state.keys[button.dataset.touchKey] = true;
+    if (button.dataset.touchKey === 'Space') triggerJump();
+  });
+  button.addEventListener('pointerup', release);
+  button.addEventListener('pointercancel', release);
+});
 
 window.addEventListener('keydown', (event) => {
   if (state.running && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(event.code)) {

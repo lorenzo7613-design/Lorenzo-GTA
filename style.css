@@ -1,0 +1,273 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0d1117;
+  color: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #243047, #0d1117 65%);
+}
+
+button {
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  background: #f2c14e;
+  color: #17202b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  outline: 3px solid #fff3c4;
+  outline-offset: 2px;
+}
+
+button.secondary {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.screen {
+  width: min(1100px, 100%);
+  padding: 1.5rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.loading-screen {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.loading-card,
+.panel {
+  text-align: center;
+  padding: 2rem;
+  border: 1px solid #334155;
+  border-radius: 1.25rem;
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.loading-card {
+  min-width: min(360px, 90vw);
+}
+
+.eiffel {
+  width: 120px;
+  height: 180px;
+  fill: none;
+  stroke: #f2c14e;
+  stroke-width: 5;
+  stroke-linecap: round;
+  animation: float 2s ease-in-out infinite;
+}
+
+.baguette {
+  font-size: 3rem;
+  animation: float 1.4s ease-in-out infinite reverse;
+}
+
+.progress {
+  width: min(280px, 80vw);
+  height: 0.55rem;
+  margin: 1.5rem auto 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #334155;
+}
+
+#loading-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #f2c14e;
+  transition: width 120ms linear;
+}
+
+.panel {
+  max-width: 720px;
+  margin: auto;
+}
+
+.panel.wide {
+  max-width: 900px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #f2c14e;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 220px;
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.character-card strong {
+  font-size: 1.4rem;
+}
+
+.avatar {
+  font-size: 4rem;
+}
+
+.game-shell {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  background: #1e293b;
+}
+
+.hud span {
+  margin-left: 0.8rem;
+}
+
+.stars {
+  color: #f2c14e;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #475569;
+  border-radius: 0.75rem;
+  background: #cbd5b5;
+}
+
+.mission-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.mission-bar button {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.mission-bar button.active {
+  background: #f2c14e;
+  color: #17202b;
+}
+
+#game-message {
+  min-height: 1.5rem;
+  margin: 0;
+  color: #f2c14e;
+  font-weight: 700;
+}
+
+.game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.touch-controls {
+  display: none;
+  grid-template-areas: ". up ." "left down right" "jump jump jump";
+  grid-template-columns: repeat(3, 4rem);
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.touch-controls button {
+  min-height: 4rem;
+  padding: 0;
+  font-size: 1.4rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.touch-up {
+  grid-area: up;
+}
+
+.touch-left {
+  grid-area: left;
+}
+
+.touch-down {
+  grid-area: down;
+}
+
+.touch-right {
+  grid-area: right;
+}
+
+.touch-jump {
+  grid-area: jump;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 640px) {
+  .character-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hud,
+  .game-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .touch-controls {
+    display: grid;
+  }
+}

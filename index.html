@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lorenzo GTA — Démo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="loading-screen" class="screen loading-screen">
+      <div class="loading-card">
+        <svg class="eiffel" viewBox="0 0 120 180" role="img" aria-label="Tour Eiffel">
+          <path d="M60 10 L45 70 L20 160 M60 10 L75 70 L100 160 M35 120 H85 M28 145 H92 M45 70 H75 M50 45 H70" />
+          <path d="M45 70 L75 70 M20 160 H100" />
+        </svg>
+        <div class="baguette" aria-hidden="true">🥖</div>
+        <h1>Lorenzo GTA</h1>
+        <p>Chargement de la démo...</p>
+        <div class="progress"><span id="loading-bar"></span></div>
+      </div>
+    </section>
+
+    <section id="menu-screen" class="screen hidden">
+      <div class="panel">
+        <p class="eyebrow">Prototype jouable</p>
+        <h1>Lorenzo GTA</h1>
+        <p>Explore une ville inspirée de Paris et essaie quatre missions variées.</p>
+        <div class="menu-actions">
+          <button id="free-mode">Mode libre</button>
+          <button id="multiplayer-mode" class="secondary">Mode multijoueur</button>
+        </div>
+        <p id="menu-message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="character-screen" class="screen hidden">
+      <div class="panel wide">
+        <p class="eyebrow">Mode libre</p>
+        <h2>Choisis ton personnage</h2>
+        <div class="character-grid">
+          <button class="character-card" data-character="bruno">
+            <span class="avatar" aria-hidden="true">💪</span>
+            <strong>Bruno</strong>
+            <span>Très musclé, direct et résistant à l’effort.</span>
+          </button>
+          <button class="character-card" data-character="lena">
+            <span class="avatar" aria-hidden="true">😎</span>
+            <strong>Lena</strong>
+            <span>Élégante et assurée, avec un style original inspiré de l’allure de Lucien.</span>
+          </button>
+        </div>
+        <button id="back-menu" class="secondary">Retour</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <div class="game-shell">
+        <header class="hud">
+          <div>
+            <strong id="hud-character"></strong>
+            <span id="hud-money"></span>
+            <span id="hud-stars" class="stars"></span>
+          </div>
+          <div id="hud-objective">Choisis une mission.</div>
+        </header>
+        <canvas id="world" width="960" height="540" aria-label="Monde de jeu"></canvas>
+        <div class="touch-controls" aria-label="Commandes tactiles">
+          <button class="touch-up" data-touch-key="KeyW" aria-label="Haut">▲</button>
+          <button class="touch-left" data-touch-key="KeyA" aria-label="Gauche">◀</button>
+          <button class="touch-down" data-touch-key="KeyS" aria-label="Bas">▼</button>
+          <button class="touch-right" data-touch-key="KeyD" aria-label="Droite">▶</button>
+          <button class="touch-jump" data-touch-key="Space">Saut</button>
+        </div>
+        <div class="mission-bar" aria-label="Missions">
+          <button data-mission="exploration">1 Exploration</button>
+          <button data-mission="braquage">2 Braquage</button>
+          <button data-mission="poursuite">3 Poursuite</button>
+          <button data-mission="cascade">4 Cascade</button>
+        </div>
+        <p id="game-message" aria-live="polite"></p>
+        <footer class="game-footer">
+          <span>WASD ou flèches pour bouger · 1 à 4 pour les missions · Espace pour sauter · Échap pour le menu</span>
+          <button id="exit-game" class="secondary">Menu</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
